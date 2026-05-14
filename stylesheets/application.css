@@ -106,7 +106,7 @@ a:hover, a:active {
    HEADER
    ---------------------------------------------------------------- */
 #header {
-  background: linear-gradient(135deg, #92278f 10%, #2b3990 50%, #92278f 100%);
+  background: linear-gradient(135deg, #2b3990 0%, #b20c82 100px, #4f3290 70%, #cb037f 100%);
   min-height: 64px;
   padding: 0 16px 30px 16px;
   position: relative;
@@ -365,7 +365,11 @@ div.flash.notice, #flash_notice {
   background: #e8f5e9;
   color: #2e7d32;
   border-left: 4px solid #43a047;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
+div.flash.notice svg.icon-svg, #flash_notice svg.icon-svg { margin: 0; flex-shrink: 0; }
 
 div.flash.error, #errorExplanation {
   background: #fdecea;
@@ -589,6 +593,10 @@ table.list thead th {
 
 table.list td { border-color: #e0e3f0; padding: 5px 8px; }
 table.list tbody tr:hover td { background: #eef0fb; border-color: #c5cae9; }
+table.list tbody tr.selected td { background: #3949ab; color: #fff; border-color: #3949ab; }
+table.list tbody tr.selected td a { color: #c5cae9; }
+table.list tbody tr.selected:hover td { background: #3f51b5; border-color: #3f51b5; }
+table.list tbody tr.selected:hover td a { color: #fff; }
 table.list tr.issue a { color: var(--ph-blue); }
 
 /* Priority rows */
@@ -651,7 +659,10 @@ tr.priority-lowest a { color: #334; }
 /* ----------------------------------------------------------------
    CONTEXT MENU
    ---------------------------------------------------------------- */
-div#content .context-menu-selection { background: var(--ph-blue) !important; }
+div#content .context-menu-selection td { background: var(--ph-blue) !important; color: #fff !important; border-color: var(--ph-blue-dark) !important; }
+div#content .context-menu-selection td a { color: #c5cae9 !important; }
+div#content .context-menu-selection:hover td { background: var(--ph-blue-light) !important; color: #fff !important; border-color: var(--ph-blue) !important; }
+div#content .context-menu-selection:hover td a { color: #fff !important; }
 
 div#content #context-menu ul {
   border-radius: 4px;
@@ -817,6 +828,7 @@ div.contact,
 div.deal {
   border: 0 !important;
   padding: 12px !important;
+  background: aliceblue !important;
 }
 
 div.details { padding: 20px !important; }
@@ -861,7 +873,7 @@ input#content_comments { width: 97%; }
    RESPONSIVE / MOBILE FLYOUT
    ---------------------------------------------------------------- */
 @media all and (max-width: 899px) {
-  body #header { background: var(--ph-blue); }
+  body #header { background: linear-gradient(135deg, #2b3990 0%, #b20c82 100px, #4f3290 70%, #cb037f 100%); }
 
   body .flyout-menu { background: var(--ph-blue-dark); font-family: var(--ph-font); }
 

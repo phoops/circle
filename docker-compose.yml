@@ -27,6 +27,7 @@ services:
     volumes:
       - .:/usr/src/redmine/themes/phoops
       - redmine_data:/usr/src/redmine/files
+      - redmine_assets:/usr/src/redmine/public/assets
     ports:
       - "3000:3000"
     healthcheck:
@@ -38,3 +39,4 @@ services:
 volumes:
   redmine_db:
   redmine_data:
+  redmine_assets:
