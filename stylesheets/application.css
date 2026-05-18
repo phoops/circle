@@ -118,22 +118,51 @@ a:hover, a:active {
 #header a:hover { color: var(--ph-white); text-decoration: none; }
 
 #header h1 {
-  order: -1;        /* move logo to the far left */
-  display: block;
-  height: 42px;
-  width: 130px;
+  order: -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   flex-shrink: 0;
   margin: 0;
-  padding: 0;
-  font-size: 0;
-  color: transparent;
-  background: url(../images/logo_phoops_web.png) no-repeat left center;
-  background-size: contain;
-  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.95);
+  white-space: nowrap;
 }
 
-#header h1 .breadcrumbs {
-  display: none;
+#header h1::before {
+  content: '';
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background: url(../images/logo_phoops2x.png) no-repeat center center;
+  background-size: contain;
+}
+
+#header h1 span.breadcrumbs {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.9);
+  margin-right: 2px;
+}
+
+#header h1 span.breadcrumbs a,
+#header h1 a.root,
+#header h1 a.ancestor {
+  color: rgba(255,255,255,0.9);
+}
+
+#header h1 span.breadcrumbs a:hover,
+#header h1 a.root:hover,
+#header h1 a.ancestor:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+#header h1 span.current-project {
+  color: rgba(255,255,255,0.95);
+  font-weight: 600;
 }
 
 #quick-search {
@@ -592,11 +621,15 @@ table.list thead th {
 }
 
 table.list td { border-color: #e0e3f0; padding: 5px 8px; }
-table.list tbody tr:hover td { background: #eef0fb; border-color: #c5cae9; }
-table.list tbody tr.selected td { background: #3949ab; color: #fff; border-color: #3949ab; }
-table.list tbody tr.selected td a { color: #c5cae9; }
-table.list tbody tr.selected:hover td { background: #3f51b5; border-color: #3f51b5; }
-table.list tbody tr.selected:hover td a { color: #fff; }
+table.list tbody tr:hover > td { background: #e8eaf6; border-color: #c5cae9; }
+table.list tbody tr:hover table.progress td.closed { background: #BAE0BA !important; }
+table.list tbody tr:hover table.progress td.done   { background: #D3EDD3 !important; }
+table.list tbody tr:hover table.progress td.todo   { background: #ccc !important; }
+table.progress td.todo { background: #ccc !important; }
+table.list tbody tr.selected > td { background: #3949ab; color: #fff; border-color: #3949ab; }
+table.list tbody tr.selected > td a { color: #c5cae9; }
+table.list tbody tr.selected:hover > td { background: #3f51b5; border-color: #3f51b5; }
+table.list tbody tr.selected:hover > td a { color: #fff; }
 table.list tr.issue a { color: var(--ph-blue); }
 
 /* Priority rows */
@@ -659,10 +692,10 @@ tr.priority-lowest a { color: #334; }
 /* ----------------------------------------------------------------
    CONTEXT MENU
    ---------------------------------------------------------------- */
-div#content .context-menu-selection td { background: var(--ph-blue) !important; color: #fff !important; border-color: var(--ph-blue-dark) !important; }
-div#content .context-menu-selection td a { color: #c5cae9 !important; }
-div#content .context-menu-selection:hover td { background: var(--ph-blue-light) !important; color: #fff !important; border-color: var(--ph-blue) !important; }
-div#content .context-menu-selection:hover td a { color: #fff !important; }
+div#content .context-menu-selection > td { background: var(--ph-blue) !important; color: #fff !important; border-color: var(--ph-blue-dark) !important; }
+div#content .context-menu-selection > td a { color: #c5cae9 !important; }
+div#content .context-menu-selection:hover > td { background: var(--ph-blue-light) !important; color: #fff !important; border-color: var(--ph-blue) !important; }
+div#content .context-menu-selection:hover > td a { color: #fff !important; }
 
 div#content #context-menu ul {
   border-radius: 4px;
@@ -795,8 +828,31 @@ div.modal p.buttons { margin-bottom: 0; }
    ---------------------------------------------------------------- */
 :root {
   --icon-color:     var(--ph-blue);
-  --icon-color-add: #43a047;
+  --icon-color-add: var(--ph-violet);
   --icon-color-del: #e53935;
+}
+
+/* Override Redmine's default teal/red icon colors with brand colors */
+a.icon .icon-svg,
+a.icon-only .icon-svg,
+span.icon-actions .icon-svg {
+  stroke: var(--ph-blue) !important;
+}
+
+a.icon:hover .icon-svg,
+a.icon-only:hover .icon-svg,
+span.icon-actions:hover .icon-svg {
+  stroke: var(--ph-violet) !important;
+}
+
+a.icon .icon-svg-filled,
+a.icon-only .icon-svg-filled {
+  fill: var(--ph-blue) !important;
+}
+
+a.icon:hover .icon-svg-filled,
+a.icon-only:hover .icon-svg-filled {
+  fill: var(--ph-violet) !important;
 }
 
 /* ----------------------------------------------------------------
@@ -947,3 +1003,34 @@ input#content_comments { width: 97%; }
 }
 
 .select2-results__option--highlighted { background: var(--ph-blue) !important; }
+
+/* ── Time report rows ── */
+table#time-report tbody tr.subtotal {
+  font-style: italic;
+  color: var(--ph-blue);
+  background-color: #eef0fa;
+}
+table#time-report tbody tr.subtotal td.hours {
+  color: var(--ph-violet);
+}
+table#time-report tbody tr.total {
+  font-weight: bold;
+  background-color: #d8daf4;
+  border-top: 2px solid var(--ph-blue);
+  color: var(--ph-blue);
+}
+
+/* ── Time entries list: daily summary rows ── */
+table.time-entries tbody tr:has(td > strong) {
+  background-color: #eef0fa !important;
+  font-weight: 600;
+  color: var(--ph-blue);
+}
+table.time-entries tbody tr:has(td > strong) td {
+  color: var(--ph-blue);
+}
+table.time-entries tbody tr:has(td > strong) td.hours em {
+  color: var(--ph-violet);
+  font-style: normal;
+  font-weight: 600;
+}
