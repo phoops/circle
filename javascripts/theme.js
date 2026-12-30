@@ -1,104 +1,27 @@
- if (window.jQuery) {
-  $(window).load(function(){
-    if (window.devicePixelRatio > 1) {
-      var images = findImagesByRegexp('contacts_thumbnail', document);
+// Use the native load event so image dimensions are known, including on jQuery 3.
+window.addEventListener('load', function () {
+  if (window.devicePixelRatio <= 1) return;
 
-      for(var i = 0; i < images.length; i++) {
-        var lowres = images[i].src;
-        old_size = lowres.match(/\/(\d*)$/)[1]
-        var highres = lowres.replace(/\/(\d*)$/, "/" + String(old_size*2));
-        images[i].src = highres;
-      }
+  for (const image of document.images) {
+    const src = image.src;
+    const { width, height } = image;
+    const size = Math.max(width, height);
+    const doubleSize = (_, prefix, value) => prefix + (Number(value) * 2);
 
-      var images = findImagesByRegexp(/gravatar.com\/avatar.*size=\d+/, document)
-
-      for(var i = 0; i < images.length; i++) {
-        var lowres = images[i].src;
-        old_size = lowres.match(/size=(\d+)/)[1]
-        var highres = lowres.replace(/size=(\d+)/, "size=" + String(old_size*2));
-        images[i].src = highres;
-        images[i].height = old_size;
-        images[i].width = old_size;
-      }
-
-      var images = findImagesByRegexp(/\/attachments\/thumbnail\/\d+$/, document)
-
-      for(var i = 0; i < images.length; i++) {
-        var lowres = images[i].src;
-        var height = images[i].height
-        var width = images[i].width
-        var highres = lowres + "?size=" + Math.max(height, width)*2;
-        if (Math.max(height, width) > 0) {
-          images[i].src = highres;
-          images[i].height = height;
-          images[i].width = width;
-        }
-      }
-
-// Sized thumbnails
-      var images = findImagesByRegexp(/\/attachments\/thumbnail\/\d+\/\d+$/, document)
-      for(var i = 0; i < images.length; i++) {
-        var lowres = images[i].src;
-        var height = images[i].height
-        var width = images[i].width
-        old_size = lowres.match(/\/(\d*)$/)[1]
-        var highres = lowres.replace(/\/(\d*)$/, "/" + String(old_size*2));
-        images[i].src = highres;
-        if (Math.max(height, width) > 0) {
-          images[i].src = highres;
-          images[i].height = height;
-          images[i].width = width;
-        }
-      }
-
-// People avatars
-      var images = findImagesByRegexp(/people\/avatar.*size=\d+$/, document)
-
-      for(var i = 0; i < images.length; i++) {
-        var lowres = images[i].src;
-        old_size = lowres.match(/size=(\d+)$/)[1]
-        var highres = lowres.replace(/size=(\d+)$/, "size=" + String(old_size*2));
-        images[i].src = highres;
-      }
-
-
+    if (/contacts_thumbnail.*\/\d+$/.test(src)) {
+      image.src = src.replace(/(\/)(\d+)$/, doubleSize);
+    } else if (/gravatar\.com\/avatar.*[?&]size=\d+/.test(src)) {
+      const original = Number(src.match(/[?&]size=(\d+)/)[1]);
+      image.width = image.height = original;
+      image.src = src.replace(/([?&]size=)(\d+)/, doubleSize);
+    } else if (/people\/avatar.*[?&]size=\d+$/.test(src)) {
+      image.src = src.replace(/([?&]size=)(\d+)$/, doubleSize);
+    } else if (size > 0 && /\/attachments\/thumbnail\/\d+(?:\/\d+)?$/.test(src)) {
+      image.width = width;
+      image.height = height;
+      image.src = /\/thumbnail\/\d+\/\d+$/.test(src)
+        ? src.replace(/(\/)(\d+)$/, doubleSize)
+        : src + '?size=' + (size * 2);
     }
-  });
-} else {
-  document.observe("dom:loaded", function() {
-    if (window.devicePixelRatio > 1) {
-      var images = findImagesByRegexp('thumbnail', document);
-
-      for(var i = 0; i < images.length; i++) {
-        var lowres = images[i].src;
-        old_size = lowres.match(/size=(\d*)$/)[1]
-        var highres = lowres.replace(/size=(\d*)$/, "size=" + String(old_size*2));
-        images[i].src = highres;
-      }
-
-      var images = findImagesByRegexp(/gravatar.com\/avatar.*size=\d+/, document)
-
-      for(var i = 0; i < images.length; i++) {
-        var lowres = images[i].src;
-        old_size = lowres.match(/size=(\d+)/)[1]
-        var highres = lowres.replace(/size=(\d+)/, "size=" + String(old_size*2));
-        images[i].src = highres;
-        images[i].height = old_size;
-        images[i].width = old_size;
-      }
-    }
-
-  });
-}
-
-function findImagesByRegexp(regexp, parentNode) {
-   var images = Array.prototype.slice.call((parentNode || document).getElementsByTagName('img'));
-   var length = images.length;
-   var ret = [];
-   for(var i = 0; i < length; ++i) {
-      if(images[i].src.search(regexp) != -1) {
-         ret.push(images[i]);
-      }
-   }
-   return ret;
-};
+  }
+}, { once: true });
